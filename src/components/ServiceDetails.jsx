@@ -15,7 +15,6 @@ import {
 } from "@mui/material";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
 import CTA2 from "./cta2";
 import Contact from "./Contact";
 import {
@@ -24,7 +23,7 @@ import {
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
-import Slider from "react-slick";
+import Slider from "../lib/Slider";
 
 const servicesSchema = {
   "@context": "https://schema.org",
@@ -147,11 +146,11 @@ const services = [
     id: "physical-therapy",
     title: "PHYSICAL THERAPY",
     images: [
-      "/physical-therapy/pt1.png",
-      "/physical-therapy/pt2.png",
-      "/physical-therapy/pt3.png",
-      "/physical-therapy/pt4.png",
-      "/physical-therapy/pt5.png",
+      "/images/physical-therapy/pt1.webp",
+      "/images/physical-therapy/pt2.webp",
+      "/images/physical-therapy/pt3.webp",
+      "/images/physical-therapy/pt4.webp",
+      "/images/physical-therapy/pt5.webp",
     ],
     intro:
       "Evaluation and treatment for orthopedic injuries and post-operative rehabilitation.",
@@ -175,11 +174,11 @@ const services = [
     id: "athletic-recovery",
     title: "RECOVERY",
     images: [
-      "/recovery/r1.png",
-      "/recovery/r2.png",
-      "/recovery/r3.png",
-      "/recovery/r4.png",
-      "/recovery/r5.png",
+      "/images/recovery/r1.webp",
+      "/images/recovery/r2.webp",
+      "/images/recovery/r3.webp",
+      "/images/recovery/r4.webp",
+      "/images/recovery/r5.webp",
     ],
     intro:
       "Improve your performance and recover faster between games/practices & events.",
@@ -201,10 +200,10 @@ const services = [
     id: "injury-prevention",
     title: "INJURY PREVENTION",
     images: [
-      "/injury-prevention/ip1.png",
-      "/injury-prevention/ip2.png",
-      "/injury-prevention/ip3.png",
-      "/injury-prevention/ip4.png",
+      "/images/injury-prevention/ip1.webp",
+      "/images/injury-prevention/ip2.webp",
+      "/images/injury-prevention/ip3.webp",
+      "/images/injury-prevention/ip4.webp",
     ],
     intro:
       "Improve your overall performance in your sport and extend your career longevity by addressing muscular imbalances and movement deficits.",
@@ -221,7 +220,6 @@ const services = [
 ];
 
 const ServiceDetails = () => {
-  const navigate = useNavigate();
   const [openModal, setOpenModal] = useState(false);
   const handleOpenModal = () => setOpenModal(true);
   const handleCloseModal = () => setOpenModal(false);
@@ -312,7 +310,7 @@ const ServiceDetails = () => {
                     <Box sx={{ position: "relative" }}>
                       <Slider {...sliderSettings}>
                         {service.images.map((img, i) => (
-                          <UniformSlide key={i} src={img} alt={`${service.title} ${i + 1}`} />
+                          <UniformSlide key={i} src={img} alt={`${service.title.toLowerCase()} at Made 2 Move, photo ${i + 1}`} />
                         ))}
                       </Slider>
                     </Box>

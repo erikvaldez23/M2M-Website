@@ -4,7 +4,6 @@ import { Dialog, DialogContent, IconButton, Button } from "@mui/material";
 import { FaTimes } from "react-icons/fa";
 import { motion } from "framer-motion";
 import Subhero from "./Subhero"; // Import Subhero
-import video from "../../public/hero-video1.mov";
 import SubIcons from "./SubIcons";
 import wordLogo from "../../public/word-logo.png";
 
@@ -33,8 +32,9 @@ const Hero = () => {
           playsInline
           aria-hidden="true"
           preload="metadata"
+          poster="/hero-poster.webp"
         >
-          <source src={video} type="video/mp4" />
+          <source src="/hero.mp4" type="video/mp4" />
         </video>
 
         {/* Dark Overlay */}
@@ -42,9 +42,10 @@ const Hero = () => {
 
         {/* Hero Content */}
         <div className="hero-content">
+          <h1 style={{ margin: 0, lineHeight: 0 }}>
           <motion.img
             src={wordLogo}
-            alt="Made 2 Move Sports Medicine & Physical Therapy"
+            alt="Made 2 Move Sports Medicine & Physical Therapy in Dallas-Fort Worth"
             className="word-logo"
             initial={{ opacity: 0, scale: 0.8, y: -50 }} // Initial state: hidden, slightly smaller, moves up
             animate={{ opacity: 1, scale: 1, y: 0 }} // Final state: fully visible, normal size
@@ -54,6 +55,7 @@ const Hero = () => {
               delay: 0.2, // Adds a slight delay after page load
             }}
           />
+          </h1>
 
           {/* <motion.div
             whileHover={{ scale: 1.1 }}

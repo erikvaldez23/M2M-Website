@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link as RouterLink, useNavigate, useLocation } from "react-router-dom";
 import {
   AppBar,
   Toolbar,
@@ -36,13 +36,21 @@ const NavbarContainer = styled(Box)({
   margin: "0 auto",
 });
 
+const NAV_HREFS = {
+  about: "/about",
+  services: "/services",
+  reviews: "/#reviews",
+  faq: "/faq",
+  contact: "/#contact",
+};
+const MOBILE_NAV_QUERY = "@media (max-width: 1500px)";
+
 const Topbar = ({ notFound }) => {
   // Accepting `notFound` prop
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolling, setScrolling] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
-  const isMobile = useMediaQuery("(max-width: 1500px)");
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -160,7 +168,9 @@ const Topbar = ({ notFound }) => {
                   ml: 0, // No margin left
                   flexGrow: { xs: 1, md: 0 }, // Helps spacing on mobile
                 }}
-                onClick={() => navigate("/")}
+                component={RouterLink}
+                to="/"
+                aria-label="Made 2 Move home"
               >
                 <Box
                   component="img"
@@ -181,14 +191,19 @@ const Topbar = ({ notFound }) => {
             </Box>
 
             {/* Desktop Navigation */}
-            {!isMobile && (
-              <Box component="nav" aria-label="Primary navigation" display="flex" gap={4}>
+            {(
+              <Box component="nav" aria-label="Primary navigation" gap={4} sx={{ display: "flex", [MOBILE_NAV_QUERY]: { display: "none" } }}>
                 {["About", "Services", "Reviews", "FAQ", "Contact"].map(
                   (item) => (
                     <Button
                       key={item}
                       color="inherit"
-                      onClick={() => scrollToSection(item.toLowerCase())}
+                      component="a"
+                      href={NAV_HREFS[item.toLowerCase()]}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.toLowerCase());
+                      }}
                       sx={{
                         fontSize: "25px",
                         fontWeight: 600,
@@ -223,13 +238,13 @@ const Topbar = ({ notFound }) => {
                 )}
               </Box>
             )}
-            {isMobile && (
+            {(
               <IconButton
                 edge="start"
                 color="inherit"
-                aria-label="menu"
+                aria-label="Open menu"
                 onClick={() => setDrawerOpen(true)}
-                sx={{ fontSize: 30 }}
+                sx={{ fontSize: 30, display: "none", [MOBILE_NAV_QUERY]: { display: "inline-flex" } }}
               >
                 <FaBars />
               </IconButton>
@@ -298,7 +313,12 @@ const Topbar = ({ notFound }) => {
             <ListItem
               button
               key={item}
-              onClick={() => scrollToSection(item.toLowerCase())}
+              component="a"
+              href={NAV_HREFS[item.toLowerCase()]}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(item.toLowerCase());
+              }}
             >
               <ListItemText
                 primary={item}

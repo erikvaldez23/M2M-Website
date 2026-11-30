@@ -11,8 +11,8 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/system";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import Slider from "react-slick";
-import { useNavigate } from "react-router-dom";
+import Slider from "../lib/Slider";
+import { Link as RouterLink } from "react-router-dom";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -21,17 +21,17 @@ const servicesData = [
   {
     id: "physical-therapy",
     title: "PHYSICAL THERAPY",
-    image: "/physical-therapy/pt3.png",
+    image: "/images/physical-therapy/pt3.webp",
   },
   {
     id: "athletic-recovery",
     title: "RECOVERY",
-    image: "/recovery/recovery-main.JPG",
+    image: "/images/recovery/recovery-main.webp",
   },
   {
     id: "injury-prevention",
     title: "INJURY PREVENTION",
-    image: "/injury-prevention/ip-main.JPG",
+    image: "/images/injury-prevention/ip-main.webp",
   },
 ];
 
@@ -89,11 +89,6 @@ const Services = () => {
   const shouldReduceMotion = useReducedMotion();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const navigate = useNavigate();
-
-  const handleServiceClick = (service) => {
-    navigate("/services", { state: { scrollTo: service.id } });
-  };
 
   // Adjust carousel settings for mobile if necessary
   const sliderSettings = {
@@ -117,6 +112,7 @@ const Services = () => {
     >
       <motion.div initial="hidden" animate={isInView ? "visible" : "hidden"}>
         <Typography
+          component="h2"
           variant={isMobile ? "h3" : "h2"}
           sx={{ textAlign: "center", fontWeight: "bold" }}
         >
@@ -153,7 +149,7 @@ const Services = () => {
                     <Typography variant="body2">
                       {service.description}
                     </Typography>
-                    <CTAButton onClick={() => handleServiceClick(service)}>
+                    <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }} aria-label={`See ${service.title.toLowerCase()} details`}>
                       See Details
                     </CTAButton>
                   </CardOverlay>
@@ -192,7 +188,7 @@ const Services = () => {
                 >
                   {service.title}
                 </Typography>
-                <CTAButton onClick={() => handleServiceClick(service)}>
+                <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }} aria-label={`See ${service.title.toLowerCase()} details`}>
                   See Details
                 </CTAButton>
               </CardOverlay>

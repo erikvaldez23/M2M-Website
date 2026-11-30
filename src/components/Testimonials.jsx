@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
-import Marquee from "react-marquee-slider";
+import Marquee from "../lib/Marquee";
 import { Typography, Box, Container } from "@mui/material";
 import { FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
-import Slider from "react-slick";
+import Slider from "../lib/Slider";
 import PauseIcon from "@mui/icons-material/Pause";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 

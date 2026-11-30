@@ -131,6 +131,7 @@ const PrivacyPolicy = () => {
         }}
       >
         <Typography
+          component="h1"
           variant="h2"
           sx={{ fontWeight: "bold", color: "#C8102E", textShadow: "2px 2px 8px rgba(0,0,0,0.5)" }}
         >
@@ -158,7 +159,7 @@ const PrivacyPolicy = () => {
 
         {policySections.map((section, index) => (
           <Box key={index} sx={{ mb: 4 }}>
-            <Typography variant="h4" sx={{ mb: 2, fontWeight: "bold" }}>
+            <Typography component="h2" variant="h4" sx={{ mb: 2, fontWeight: "bold" }}>
               {section.title}
             </Typography>
             {section.content.map((item, pIndex) =>

@@ -5,8 +5,8 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import aboutImage from "../../public/logo.png";
-import natalie from "../../public/natalie.jpg";
-import drea from "../../public/drea.jpg";
+import natalie from "../../public/natalie.webp";
+import drea from "../../public/drea.webp";
 import Vision from "./Vision";
 import CTA2 from "./cta2";
 import Contact from "./Contact";
@@ -21,7 +21,7 @@ const personSchema = {
   "honorificPrefix": "Dr.",
   "jobTitle": "Physical Therapist & Founder",
   "description": "Dr. Natalie Valdez, PT, DPT, SMTC, CSCS, is a Dallas native and founder of Made 2 Move Sports Medicine & Physical Therapy. Trusted by professional, collegiate, and high school athletes for bridging rehab and peak performance.",
-  "image": "https://m2mdfw.com/natalie.jpg",
+  "image": "https://m2mdfw.com/natalie.webp",
   "url": "https://m2mdfw.com/about",
   "worksFor": { "@id": "https://m2mdfw.com/#business" },
   "alumniOf": [

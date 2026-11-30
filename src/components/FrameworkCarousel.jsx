@@ -1,6 +1,6 @@
 // FrameworkCarousel.jsx
 import React, { useState, useEffect } from 'react';
-import Marquee from 'react-marquee-slider';
+import Marquee from '../lib/Marquee';
 import './FrameworkCarousel.css';
 import hyperIce from '../../public/hyperice.png';
 import proSkills from '../../public/pro-skills.png';
@@ -10,9 +10,9 @@ import northCrowley from '../../public/north-crowley.png';
 import pcpt from "../../public/pcpt.png"
 import nfl from "../../public/nfl2.png"
 import ufl from "../../public/ufl.webp"
-import smu from "../../public/smu.png"
-import tcu from "../../public/tcu.png"
-import unt from "../../public/unt.png"
+import smu from "../../public/smu.webp"
+import tcu from "../../public/tcu.webp"
+import unt from "../../public/unt.webp"
 import ncaa from "../../public/ncaa.png"
 import { Typography, useTheme, useMediaQuery } from '@mui/material';
 
