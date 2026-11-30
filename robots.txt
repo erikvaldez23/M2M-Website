@@ -1,10 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /dist/
-Disallow: /*.json$
-Disallow: /src/
 
-# Block AI training crawlers
+# Block AI model-training crawlers (AI search crawlers such as OAI-SearchBot,
+# PerplexityBot and Google's own crawlers remain allowed).
 User-agent: GPTBot
 Disallow: /
 
