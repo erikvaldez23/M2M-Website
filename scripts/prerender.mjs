@@ -19,6 +19,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
+// Must be set before React loads: use its production build, which skips the dev-only
+// warnings (from react-marquee-slider) that look like build errors.
+process.env.NODE_ENV = "production";
+
 const { render, routes, SITE_URL } = await import(pathToFileURL(ssrEntry).href);
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 
