@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://m2mdfw.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,13 +13,13 @@
   </url>
   <url>
     <loc>https://m2mdfw.com/services</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://m2mdfw.com/about</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -29,13 +29,13 @@
   </url>
   <url>
     <loc>https://m2mdfw.com/faq</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://m2mdfw.com/privacy-policy</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
