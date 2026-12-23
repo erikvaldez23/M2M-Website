@@ -63,7 +63,7 @@ const FrameworkCarousel = () => {
         getKey={(f) => f.name}
         label="Partners and clients"
         paused={userPaused}
-        secondsPerItem={3}
+        pixelsPerSecond={60}
         direction="right"
         renderItem={(framework) => (
           <a

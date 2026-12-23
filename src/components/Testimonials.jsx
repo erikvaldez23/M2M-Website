@@ -166,13 +166,11 @@ const testimonialsData = [
   },
 ];
 
-// Star row exposed as one image with a text equivalent, e.g. "Rated 5 out of 5".
+// The star icons are decorative (hidden by the IconContext in App.jsx);
+// screen readers get the rating as text instead.
 const StarRating = ({ rating }) => (
-  <Box
-    role="img"
-    aria-label={`Rated ${rating} out of 5`}
-    sx={{ display: "flex", justifyContent: "center", gap: 1, mb: 1 }}
-  >
+  <Box sx={{ display: "flex", justifyContent: "center", gap: 1, mb: 1 }}>
+    <span className="sr-only">Rated {rating} out of 5</span>
     {Array.from({ length: rating }, (_, i) => (
       <FaStar key={i} size={18} color="#FFD700" />
     ))}
@@ -363,10 +361,9 @@ const Testimonials = () => {
                 getKey={(t) => t.name}
                 label="Client reviews"
                 paused={userPaused}
-                secondsPerItem={8}
-                renderItem={(testimonial, { isCopy }) => (
+                pixelsPerSecond={50}
+                renderItem={(testimonial) => (
                   <Box
-                    component="article"
                     sx={{
                       transition: "transform 0.3s ease-in-out",
                       margin: "0 20px",
@@ -385,7 +382,7 @@ const Testimonials = () => {
                     }}
                   >
                     <Typography
-                      component={isCopy ? "p" : "h3"}
+                      component="h3"
                       variant="h6"
                       sx={{ fontWeight: "bold", mt: 5, fontSize: 25 }}
                     >
@@ -403,9 +400,9 @@ const Testimonials = () => {
                     {/* Long reviews scroll inside the card; tabIndex lets keyboard
                         users focus the box and scroll it with the arrow keys. */}
                     <Box
-                      tabIndex={isCopy ? undefined : 0}
-                      aria-label={isCopy ? undefined : `Review from ${testimonial.name}`}
-                      role={isCopy ? undefined : "region"}
+                      tabIndex={0}
+                      aria-label={`Review from ${testimonial.name}`}
+                      role="region"
                       sx={{
                         height: 250,
                         overflowY: "auto",

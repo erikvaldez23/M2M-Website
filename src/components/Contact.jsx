@@ -235,9 +235,12 @@ const Contact = () => {
                 flexGrow: 1,
               }}
             >
+              <Typography variant="body2" sx={{ color: "#333" }}>
+                Fields marked * are required.
+              </Typography>
               <TextField
-                label="First Name"
-                required
+                label="First Name *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 autoComplete="given-name"
                 name="firstName"
                 value={formData.firstName}
@@ -246,8 +249,8 @@ const Contact = () => {
                 helperText={errors.firstName}
               />
               <TextField
-                label="Last Name"
-                required
+                label="Last Name *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 autoComplete="family-name"
                 name="lastName"
                 value={formData.lastName}
@@ -256,8 +259,8 @@ const Contact = () => {
                 helperText={errors.lastName}
               />
               <TextField
-                label="Phone Number"
-                required
+                label="Phone Number *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 autoComplete="tel"
                 type="tel"
                 name="phone"
@@ -268,8 +271,8 @@ const Contact = () => {
                 fullWidth
               />
               <TextField
-                label="Email"
-                required
+                label="Email *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 autoComplete="email"
                 type="email"
                 name="email"
@@ -280,8 +283,8 @@ const Contact = () => {
                 fullWidth
               />
               <TextField
-                label="City"
-                required
+                label="City *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 autoComplete="address-level2"
                 name="city"
                 value={formData.city}
@@ -298,8 +301,8 @@ const Contact = () => {
                 fullWidth
               />
               <TextField
-                label="Message"
-                required
+                label="Message *"
+                slotProps={{ htmlInput: { required: true, "aria-required": true } }}
                 name="message"
                 value={formData.message}
                 onChange={handleChange}

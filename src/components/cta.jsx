@@ -63,7 +63,7 @@ const CTA = () => {
             variant="h6"
             sx={{
               fontFamily: "Poppins, sans-serif",
-              fontWeight: "bold",
+              fontWeight: 400,
               mb: 4,
               color: "#fff",
               maxWidth: "900px",
@@ -73,7 +73,7 @@ const CTA = () => {
               textAlign: "center",
             }}
           >
-            <strong style={{ fontWeight: "inherit" }}>
+            <strong style={{ fontWeight: 700 }}>
               Combining the power of movement with{" "}
               <Box component="span" sx={{ whiteSpace: "nowrap" }}>1-on-1</Box> elite care to help you reach your peak performance
             </strong>

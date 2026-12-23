@@ -182,9 +182,10 @@ const Topbar = ({ notFound }) => {
               </Box>
             </Box>
 
-            {/* Desktop Navigation */}
-            {(
-              <Box component="nav" aria-label="Primary navigation" gap={4} sx={{ display: "flex", [MOBILE_NAV_QUERY]: { display: "none" } }}>
+            {/* One navigation landmark at every width: full links on wide
+                screens, the menu button on narrower ones. */}
+            <Box component="nav" aria-label="Primary navigation">
+              <Box gap={4} sx={{ display: "flex", [MOBILE_NAV_QUERY]: { display: "none" } }}>
                 {["About", "Services", "Reviews", "FAQ", "Contact"].map(
                   (item) => (
                     <Button
@@ -229,8 +230,6 @@ const Topbar = ({ notFound }) => {
                   )
                 )}
               </Box>
-            )}
-            {(
               <IconButton
                 edge="start"
                 color="inherit"
@@ -241,7 +240,7 @@ const Topbar = ({ notFound }) => {
               >
                 <FaBars />
               </IconButton>
-            )}
+            </Box>
           </NavbarContainer>
         </Toolbar>
       </AppBar>

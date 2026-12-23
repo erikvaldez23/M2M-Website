@@ -174,12 +174,12 @@ const Footer = () => {
         >
           <Link
             href="mailto:info@m2mdfw.com"
+            aria-label="info@m2mdfw.com, opens your email app"
             color="inherit"
             underline="hover"
             sx={{ color: "#aaa" }}
           >
             info@m2mdfw.com
-            <span className="sr-only"> (opens your email app)</span>
           </Link>
           {" · "}
           Dallas-Fort Worth Metroplex, TX
