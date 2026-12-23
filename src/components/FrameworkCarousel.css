@@ -31,33 +31,6 @@
   padding: 0 24px 12px;
 }
 
-/* Hidden until a keyboard user tabs into it, then shown as a row of links. */
-.partner-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.partner-links:not(:focus-within) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
-.partner-links:focus-within {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  padding: 0 24px 16px;
-}
-.partner-links a {
-  color: #fff;
-  font-weight: 600;
-}
-
 .framework-card {
   display: block;
   cursor: pointer;

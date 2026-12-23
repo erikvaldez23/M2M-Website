@@ -55,7 +55,7 @@ const Hero = () => {
           loop
           muted
           playsInline
-          aria-hidden="true"
+          aria-label="Black-and-white background video of a Made 2 Move physical therapist guiding an athlete through a resistance band exercise"
           preload="metadata"
           poster="/hero-poster.webp"
         >

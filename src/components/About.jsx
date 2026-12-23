@@ -121,7 +121,7 @@ const DoctorProfile = ({
                 {name}
               </Typography>
               <Typography component="p" variant="h6" fontWeight="bold" color="#fff" mb="6px">
-                {title}
+                <strong style={{ fontWeight: "inherit" }}>{title}</strong>
               </Typography>
               <Typography variant="body1" color="#fff">
                 {description}

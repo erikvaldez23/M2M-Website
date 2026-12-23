@@ -1,6 +1,6 @@
 // FrameworkCarousel.jsx
-import React, { useState, useEffect } from 'react';
-import Marquee from '../lib/Marquee';
+import { useState, useEffect } from 'react';
+import ScrollingStrip from './ScrollingStrip';
 import './FrameworkCarousel.css';
 import hyperIce from '../../public/hyperice.png';
 import proSkills from '../../public/pro-skills.png';
@@ -33,39 +33,16 @@ const frameworks = [
   { name: 'Park Cities Personal Training', icon: <img src={pcpt} alt="PCPT Gym" />, url: 'https://www.pcptgym.com' }
 ];
 
-const repeatFrameworks = [...frameworks, ...frameworks, ...frameworks]; // Repeat to ensure continuous loop
-
 const FrameworkCarousel = () => {
-  const [velocity, setVelocity] = useState(20); // Increased velocity for faster movement
   const [userPaused, setUserPaused] = useState(false);
-  const [hoverPaused, setHoverPaused] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // Detect mobile screens
   const reducedMotion = usePrefersReducedMotion();
 
-  useEffect(() => {
-    const updateVelocity = () => {
-      if (window.innerWidth <= 768) {
-        setVelocity(8);
-      } else {
-        setVelocity(20); // Faster speed for larger screens
-      }
-    };
-
-    updateVelocity();
-    window.addEventListener('resize', updateVelocity);
-
-    return () => {
-      window.removeEventListener('resize', updateVelocity);
-    };
-  }, []);
-
-  // Start paused for visitors who asked their OS to reduce motion.
+  // Show the play button (not pause) for visitors who asked to reduce motion.
   useEffect(() => {
     if (reducedMotion) setUserPaused(true);
   }, [reducedMotion]);
-
-  const paused = userPaused || hoverPaused;
 
   return (
     <section className="framework-carousel" aria-labelledby="partners-heading">
@@ -81,42 +58,25 @@ const FrameworkCarousel = () => {
           {userPaused ? <FaPlay size={14} /> : <FaPause size={14} />}
         </IconButton>
       </div>
-      {/* Keyboard and screen-reader users get one plain list of partner links.
-          It stays visually hidden until a link inside it receives focus. */}
-      <ul className="partner-links">
-        {frameworks.map((framework) => (
-          <li key={framework.name}>
-            <a href={framework.url} target="_blank" rel="noopener noreferrer">
-              {framework.name}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      {/* The scrolling logos are decorative duplicates of the list above
-          (the marquee library renders every child several times). */}
-      <div
-        className="marquee-wrapper"
-        aria-hidden="true"
-        onMouseEnter={() => setHoverPaused(true)}
-        onMouseLeave={() => setHoverPaused(false)}
-      >
-        <Marquee velocity={paused ? 0 : velocity} direction="ltr">
-          {repeatFrameworks.map((framework, index) => (
-            <a
-              key={`${framework.name}-${index}`}
-              className="framework-card"
-              href={framework.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={-1}
-            >
-              <div className="framework-icon">{framework.icon}</div>
-            </a>
-          ))}
-        </Marquee>
-      </div>
+      <ScrollingStrip
+        items={frameworks}
+        getKey={(f) => f.name}
+        label="Partners and clients"
+        paused={userPaused}
+        secondsPerItem={3}
+        direction="right"
+        renderItem={(framework) => (
+          <a
+            className="framework-card"
+            href={framework.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className="framework-icon">{framework.icon}</div>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+      />
     </section>
   );
 };

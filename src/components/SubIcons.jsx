@@ -4,7 +4,7 @@ import "./Sub-icons.css"
 
 const SubIcons = () => {
   return (
-    <nav className="subhero-overlay" aria-label="Social media">
+    <div className="subhero-overlay">
       <a href="https://www.instagram.com/m2mdfw/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Follow Made 2 Move on Instagram (opens in a new tab)">
         <FaInstagram />
       </a>
@@ -17,7 +17,7 @@ const SubIcons = () => {
       <a href="https://www.linkedin.com/company/made-2-move-sports-medicine-physical-therapy/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Connect with Made 2 Move on LinkedIn (opens in a new tab)">
         <FaLinkedin />
       </a>
-    </nav>
+    </div>
   );
 };
 

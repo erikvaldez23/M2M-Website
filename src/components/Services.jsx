@@ -149,8 +149,8 @@ const Services = () => {
                     <Typography variant="body2">
                       {service.description}
                     </Typography>
-                    <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }} aria-label={`See ${service.title.toLowerCase()} details`}>
-                      See Details
+                    <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }}>
+                      See Details<span className="sr-only">: {service.title.toLowerCase()}</span>
                     </CTAButton>
                   </CardOverlay>
                 </ServiceCard>
@@ -189,8 +189,8 @@ const Services = () => {
                 >
                   {service.title}
                 </Typography>
-                <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }} aria-label={`See ${service.title.toLowerCase()} details`}>
-                  See Details
+                <CTAButton component={RouterLink} to="/services" state={{ scrollTo: service.id }}>
+                  See Details<span className="sr-only">: {service.title.toLowerCase()}</span>
                 </CTAButton>
               </CardOverlay>
             </ServiceCard>

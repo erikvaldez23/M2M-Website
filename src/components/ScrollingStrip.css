@@ -1,0 +1,52 @@
+.strip {
+  overflow: hidden;
+  width: 100%;
+  /* Room so focus rings aren't clipped by overflow: hidden. */
+  padding: 10px 0;
+}
+
+.strip-track {
+  display: flex;
+  width: max-content;
+  animation-name: strip-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Moving right = the same loop played backwards. */
+.strip-right {
+  animation-direction: reverse;
+}
+
+.strip-paused,
+.strip:hover .strip-track,
+.strip:focus-within .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-group {
+  display: flex;
+  flex-shrink: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.strip-item {
+  flex-shrink: 0;
+}
+
+/* Two identical groups, so moving by half the track loops seamlessly. */
+@keyframes strip-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Stand still for visitors who ask their OS to reduce motion. This must beat
+   the global reduced-motion rule in App.css, which would otherwise jump the
+   strip to the end of its animation and show only the hidden copy. */
+@media (prefers-reduced-motion: reduce) {
+  .strip .strip-track {
+    animation: none !important;
+  }
+}

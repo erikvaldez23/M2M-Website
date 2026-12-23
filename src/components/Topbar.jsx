@@ -142,22 +142,7 @@ const Topbar = ({ notFound }) => {
       >
         <Toolbar sx={{ justifyContent: "center", padding: "0 20px" }}>
           <NavbarContainer>
-            <Box
-              display="flex"
-              alignItems="center"
-              sx={{
-                cursor: "pointer",
-                transition: "transform 0.3s",
-                "&:hover": { transform: "scale(1.05)" },
-              }}
-              onClick={() => {
-                if (location.pathname === "/") {
-                  window.scrollTo({ top: 0, behavior: "smooth" }); // ✅ Scroll to top
-                } else {
-                  navigate("/"); // ✅ Navigate to homepage if on another page
-                }
-              }}
-            >
+            <Box display="flex" alignItems="center">
               <Box
                 display="flex"
                 alignItems="center"
@@ -170,12 +155,19 @@ const Topbar = ({ notFound }) => {
                 }}
                 component={RouterLink}
                 to="/"
-                aria-label="Made 2 Move home"
+                aria-label="Made 2 Move Sports Medicine & Physical Therapy, home"
+                onClick={(e) => {
+                  // Already home: scroll back to the top instead.
+                  if (location.pathname === "/") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
               >
                 <Box
                   component="img"
                   src={logo}
-                  alt="Made 2 Move Sports Medicine & Physical Therapy"
+                  alt=""
                   sx={{
                     display: { xs: scrolling ? "block" : "none", sm: "block" },
                     height: scrolling ? "55px" : { sm: "55px", md: "55px" },

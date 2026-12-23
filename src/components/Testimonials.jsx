@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import Marquee from "../lib/Marquee";
+import PropTypes from "prop-types";
+import ScrollingStrip from "./ScrollingStrip";
 import { Typography, Box, Container, IconButton } from "@mui/material";
 import { FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
@@ -165,11 +166,21 @@ const testimonialsData = [
   },
 ];
 
-const repeatTestimonials = [...testimonialsData, ...testimonialsData];
+// Star row exposed as one image with a text equivalent, e.g. "Rated 5 out of 5".
+const StarRating = ({ rating }) => (
+  <Box
+    role="img"
+    aria-label={`Rated ${rating} out of 5`}
+    sx={{ display: "flex", justifyContent: "center", gap: 1, mb: 1 }}
+  >
+    {Array.from({ length: rating }, (_, i) => (
+      <FaStar key={i} size={18} color="#FFD700" />
+    ))}
+  </Box>
+);
+StarRating.propTypes = { rating: PropTypes.number.isRequired };
 
 const Testimonials = () => {
-  const [velocity, setVelocity] = useState(15);
-  const [isPaused, setIsPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const sliderRef = useRef(null);
@@ -179,7 +190,6 @@ const Testimonials = () => {
   useEffect(() => {
     if (reducedMotion) {
       sliderRef.current?.slickPause();
-      setIsPaused(true);
       setUserPaused(true);
     }
   }, [reducedMotion]);
@@ -188,7 +198,6 @@ const Testimonials = () => {
     const handleResize = () => {
       const mobile = window.innerWidth <= 768;
       setIsMobile(mobile);
-      setVelocity(mobile ? 10 : 15);
     };
 
     handleResize();
@@ -202,7 +211,6 @@ const Testimonials = () => {
     } else {
       sliderRef.current?.slickPause();
     }
-    setIsPaused(!userPaused);
     setUserPaused(!userPaused);
   };
 
@@ -230,9 +238,8 @@ const Testimonials = () => {
       </Box>
     ),
     customPaging: (i) => (
-      <button type="button" aria-label={`Show review ${i + 1} of ${testimonialsData.length}`}>
-        {i + 1}
-      </button>
+      // slick-theme.css hides this text (font-size: 0) and draws a dot instead.
+      <button type="button">{`Show review ${i + 1} of ${testimonialsData.length}`}</button>
     ),
   };
 
@@ -298,17 +305,6 @@ const Testimonials = () => {
               </IconButton>
             </Box>
 
-            {/* Screen readers get each review once, instead of the repeating scroll. */}
-            {!isMobile && (
-              <ul className="sr-only">
-                {testimonialsData.map((t) => (
-                  <li key={t.name}>
-                    {t.name}, {t.role}.{t.rating ? ` Rated ${t.rating} out of 5.` : ""} &ldquo;{t.review}&rdquo;
-                  </li>
-                ))}
-              </ul>
-            )}
-
             {isMobile ? (
               <Box>
                 <Box sx={{ paddingBottom: "30px" }}> {/* ✅ space below cards */}
@@ -345,24 +341,7 @@ const Testimonials = () => {
                           {testimonial.role}
                         </Typography>
 
-                        {testimonial.rating && (
-                          <span className="sr-only">Rated {testimonial.rating} out of 5</span>
-                        )}
-                        <Box
-                          aria-hidden="true"
-                          sx={{
-                            display: "flex",
-                            justifyContent: "center",
-                            gap: 1,
-                            mb: 1,
-                          }}
-                        >
-                          {Array(testimonial.rating)
-                            .fill()
-                            .map((_, i) => (
-                              <FaStar key={i} size={18} color="#FFD700" />
-                            ))}
-                        </Box>
+                        {testimonial.rating && <StarRating rating={testimonial.rating} />}
 
                         <Box sx={{ maxHeight: 250, overflowY: "auto", p: 1 }}>
                           <Typography
@@ -379,21 +358,23 @@ const Testimonials = () => {
                 </Box>
               </Box>
             ) : (
-              <Box aria-hidden="true">
-              <Marquee velocity={isPaused || userPaused ? 0 : velocity} direction="rtl">
-                {repeatTestimonials.map((testimonial, index) => (
+              <ScrollingStrip
+                items={testimonialsData}
+                getKey={(t) => t.name}
+                label="Client reviews"
+                paused={userPaused}
+                secondsPerItem={8}
+                renderItem={(testimonial, { isCopy }) => (
                   <Box
-                    key={`${testimonial.name}-${index}`}
+                    component="article"
                     sx={{
-                      cursor: "pointer",
                       transition: "transform 0.3s ease-in-out",
                       margin: "0 20px",
                       background: "#111",
                       color: "#fff",
                       borderRadius: "20px",
                       textAlign: "center",
-                      minWidth: 380,
-                      maxWidth: 420,
+                      width: 400,
                       height: 400,
                       display: "flex",
                       flexDirection: "column",
@@ -402,11 +383,9 @@ const Testimonials = () => {
                         transform: "scale(0.95)",
                       },
                     }}
-                    onMouseEnter={() => setIsPaused(true)}
-                    onMouseLeave={() => setIsPaused(userPaused)}
                   >
                     <Typography
-                      component="p"
+                      component={isCopy ? "p" : "h3"}
                       variant="h6"
                       sx={{ fontWeight: "bold", mt: 5, fontSize: 25 }}
                     >
@@ -419,23 +398,14 @@ const Testimonials = () => {
                       {testimonial.role}
                     </Typography>
 
-                    <Box
-                      aria-hidden="true"
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        gap: 1,
-                        mb: 1,
-                      }}
-                    >
-                      {Array(testimonial.rating)
-                        .fill()
-                        .map((_, i) => (
-                          <FaStar key={i} size={18} color="#FFD700" />
-                        ))}
-                    </Box>
+                    {testimonial.rating && <StarRating rating={testimonial.rating} />}
 
+                    {/* Long reviews scroll inside the card; tabIndex lets keyboard
+                        users focus the box and scroll it with the arrow keys. */}
                     <Box
+                      tabIndex={isCopy ? undefined : 0}
+                      aria-label={isCopy ? undefined : `Review from ${testimonial.name}`}
+                      role={isCopy ? undefined : "region"}
                       sx={{
                         height: 250,
                         overflowY: "auto",
@@ -447,13 +417,12 @@ const Testimonials = () => {
                         variant="body1"
                         sx={{ fontSize: 17, color: "#fff" }}
                       >
-                        "{testimonial.review}"
+                        &ldquo;{testimonial.review}&rdquo;
                       </Typography>
                     </Box>
                   </Box>
-                ))}
-              </Marquee>
-              </Box>
+                )}
+              />
             )}
           </Box>
         </Box>

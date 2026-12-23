@@ -146,9 +146,8 @@ function ServiceImageCarousel({ images, title }) {
       </Box>
     ),
     customPaging: (i) => (
-      <button type="button" aria-label={`Show photo ${i + 1} of ${images.length}`}>
-        {i + 1}
-      </button>
+      // slick-theme.css hides this text (font-size: 0) and draws a dot instead.
+      <button type="button">{`Show photo ${i + 1} of ${images.length}`}</button>
     ),
   };
 

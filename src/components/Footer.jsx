@@ -60,7 +60,7 @@ const Footer = () => {
             component={RouterLink}
             to="/"
             onClick={handleLogoClick}
-            aria-label="Made 2 Move home"
+            aria-label="Made 2 Move Sports Medicine & Physical Therapy, home"
           >
             <img
               src={logo}
@@ -72,8 +72,7 @@ const Footer = () => {
 
           {/* Social Icons */}
           <Box
-            component="nav"
-            aria-label="Social media links"
+            component="div"
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -180,6 +179,7 @@ const Footer = () => {
             sx={{ color: "#aaa" }}
           >
             info@m2mdfw.com
+            <span className="sr-only"> (opens your email app)</span>
           </Link>
           {" · "}
           Dallas-Fort Worth Metroplex, TX

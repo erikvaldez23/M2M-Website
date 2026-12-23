@@ -73,8 +73,10 @@ const CTA = () => {
               textAlign: "center",
             }}
           >
-            Combining the power of movement with{" "}
-            <Box component="span" sx={{ whiteSpace: "nowrap" }}>1-on-1</Box> elite care to help you reach your peak performance
+            <strong style={{ fontWeight: "inherit" }}>
+              Combining the power of movement with{" "}
+              <Box component="span" sx={{ whiteSpace: "nowrap" }}>1-on-1</Box> elite care to help you reach your peak performance
+            </strong>
           </Typography>
 
 
