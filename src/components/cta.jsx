@@ -41,6 +41,7 @@ const CTA = () => {
         >
           {/* <Divider color="#C8102E" /> */}
           <Typography
+            component="h2"
             variant="h4"
             sx={{
               paddingTop: 3,
@@ -58,6 +59,7 @@ const CTA = () => {
           </Typography>
 
           <Typography
+            component="p"
             variant="h6"
             sx={{
               fontFamily: "Poppins, sans-serif",
@@ -130,6 +132,7 @@ const CTA = () => {
       {/* Modal with iFrame */}
       <Dialog
         open={openModal}
+        aria-label="Book an appointment"
         onClose={handleCloseModal}
         maxWidth="lg" // Larger modal width
         fullWidth
@@ -138,6 +141,7 @@ const CTA = () => {
           {/* Close Button */}
           <IconButton
             onClick={handleCloseModal}
+            aria-label="Close booking form"
             sx={{
               position: "absolute",
               top: 10,
@@ -159,7 +163,7 @@ const CTA = () => {
               minHeight: "600px",
               height: "calc(100vh - 100px)", // Makes modal adaptive
             }}
-            title="Appointment Booking"
+            title="Book an appointment form"
           ></iframe>
         </DialogContent>
       </Dialog>

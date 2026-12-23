@@ -152,7 +152,7 @@ const PrivacyPolicy = () => {
           overflowY: "auto",
         }}
       >
-        <Typography variant="subtitle1" sx={{ opacity: 0.7, marginBottom: 2 }}>
+        <Typography component="p" variant="subtitle1" sx={{ opacity: 0.7, marginBottom: 2 }}>
           Last Updated: March 28, 2025
         </Typography>
         <Divider sx={{ my: 2, backgroundColor: "white" }} />

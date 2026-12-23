@@ -49,15 +49,16 @@ const ErrorPage = () => {
             }}
           >
             <Typography
+              component="p"
               variant="h4"
-              sx={{ color: "#FF6F61", fontWeight: "bold", mb: 1 }}
+              sx={{ color: "#9E0B24", fontWeight: "bold", mb: 1 }}
             >
               404
             </Typography>
-            <Typography variant="h3" sx={{ fontWeight: "bold", mb: 2 }}>
+            <Typography component="h1" variant="h3" sx={{ fontWeight: "bold", mb: 2 }}>
               Oops! I may have chewed up the power cord.
             </Typography>
-            <Typography variant="body1" sx={{ mb: 4, color: "#555" }}>
+            <Typography variant="body1" sx={{ mb: 4, color: "#222" }}>
               Go back to our main page to continue your visit.
             </Typography>
 
@@ -84,7 +85,7 @@ const ErrorPage = () => {
           <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
             <img
               src="/dog.jpeg"
-              alt="Funny Dog"
+              alt="A brown dog holding a white power cord and extension strip in its mouth"
               style={{
                 maxWidth: "100%",
                 height: "auto",

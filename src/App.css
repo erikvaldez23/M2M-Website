@@ -27,3 +27,68 @@ html, body {
   transform: scale(1.3);
   background-color: #fff !important;
 }
+
+/* ---------- Accessibility ---------- */
+
+/* Visually hidden but still read by screen readers. */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to main content" link: hidden until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 12px 20px;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #C8102E;
+  outline-offset: 2px;
+}
+
+/* Clearly visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #C8102E;
+}
+/* slick-theme.css removes the focus outline on carousel dots; restore it. */
+.slick-dots li button:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+}
+
+main:focus,
+main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Respect the user's "reduce motion" OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

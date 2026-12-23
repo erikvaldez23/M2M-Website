@@ -45,6 +45,7 @@ const MeetTheTeam = () => {
       }}
     >
       <Typography
+        component="h2"
         variant={isMobile ? "h4" : "h3"}
         sx={{
           fontWeight: "bold",
@@ -115,6 +116,7 @@ const MeetTheTeam = () => {
                   }}
                 >
                   <Typography
+                    component="h3"
                     variant={isMobile ? "h5" : "h4"}
                     sx={{ fontWeight: "bold", mb: 1 }}
                   >
@@ -122,6 +124,7 @@ const MeetTheTeam = () => {
                   </Typography>
 
                   <Typography
+                    component="p"
                     variant="subtitle2"
                     sx={{ fontStyle: "italic", color: "#fff", mb: 0.5 }}
                   >
@@ -129,6 +132,7 @@ const MeetTheTeam = () => {
                   </Typography>
 
                   <Typography
+                    component="p"
                     variant="subtitle2"
                     sx={{ fontStyle: "italic", color: "#ccc", mb: 2 }}
                   >
@@ -167,10 +171,12 @@ const MeetTheTeam = () => {
                             },
                           },
                         }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(member.socials.linkedin, "_blank");
-                        }}
+                        component="a"
+                        href={member.socials.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} on LinkedIn (opens in a new tab)`}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         <FaLinkedin color="#000" size={20} />
                       </IconButton>
@@ -193,10 +199,12 @@ const MeetTheTeam = () => {
                             },
                           },
                         }}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(member.socials.instagram, "_blank");
-                        }}
+                        component="a"
+                        href={member.socials.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} on Instagram (opens in a new tab)`}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         <FaInstagram color="#000" size={20} />
                       </IconButton>

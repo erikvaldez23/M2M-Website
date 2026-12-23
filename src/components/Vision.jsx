@@ -110,6 +110,7 @@ const Vision = () => {
                 }}
               >
                 <Typography
+                  component="h3"
                   variant="h4"
                   sx={{
                     fontWeight: "bold",
@@ -120,6 +121,7 @@ const Vision = () => {
                   Mission
                 </Typography>
                 <Typography
+                  component="p"
                   variant="h6"
                   sx={{
                     fontSize: { xs: "16px", md: "20px" },
@@ -164,6 +166,7 @@ const Vision = () => {
                 }}
               >
                 <Typography
+                  component="h3"
                   variant="h4"
                   sx={{
                     fontWeight: "bold",
@@ -174,6 +177,7 @@ const Vision = () => {
                   Vision
                 </Typography>
                 <Typography
+                  component="p"
                   variant="h6"
                   sx={{
                     fontSize: { xs: "16px", md: "20px" },

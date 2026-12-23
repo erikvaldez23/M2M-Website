@@ -1,14 +1,38 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./Hero.css";
 import { Dialog, DialogContent, IconButton, Button } from "@mui/material";
-import { FaTimes } from "react-icons/fa";
+import { FaTimes, FaPause, FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import Subhero from "./Subhero"; // Import Subhero
 import SubIcons from "./SubIcons";
 import wordLogo from "../../public/word-logo.png";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 
 const Hero = () => {
   const [open, setOpen] = useState(false);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const videoRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Don't autoplay the background video for visitors who asked to reduce motion.
+  useEffect(() => {
+    if (reducedMotion && videoRef.current) {
+      videoRef.current.pause();
+      setVideoPaused(true);
+    }
+  }, [reducedMotion]);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play();
+      setVideoPaused(false);
+    } else {
+      video.pause();
+      setVideoPaused(true);
+    }
+  };
 
   // Open the modal
   const handleOpen = () => {
@@ -25,6 +49,7 @@ const Hero = () => {
       <section className="hero" aria-label="Made 2 Move Sports Medicine hero">
         {/* Video Background */}
         <video
+          ref={videoRef}
           className="hero-video"
           autoPlay
           loop
@@ -36,6 +61,22 @@ const Hero = () => {
         >
           <source src="/hero.mp4" type="video/mp4" />
         </video>
+
+        <IconButton
+          onClick={toggleVideo}
+          aria-label={videoPaused ? "Play background video" : "Pause background video"}
+          sx={{
+            position: "absolute",
+            bottom: 16,
+            right: 16,
+            zIndex: 3,
+            color: "#fff",
+            backgroundColor: "rgba(0,0,0,0.6)",
+            "&:hover": { backgroundColor: "rgba(0,0,0,0.85)" },
+          }}
+        >
+          {videoPaused ? <FaPlay size={14} /> : <FaPause size={14} />}
+        </IconButton>
 
         {/* Dark Overlay */}
         <div className="overlay"></div>
@@ -91,6 +132,7 @@ const Hero = () => {
             {/* Close Button */}
             <IconButton
               onClick={handleClose}
+              aria-label="Close"
               sx={{
                 position: "absolute",
                 top: 10,
@@ -108,7 +150,7 @@ const Hero = () => {
               width="100%"
               height="800px"
               style={{ border: "none" }}
-              title="Fast Quote"
+              title="Book an appointment form"
             ></iframe>
           </DialogContent>
         </Dialog>

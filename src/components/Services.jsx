@@ -139,11 +139,11 @@ const Services = () => {
                   <CardMediaStyled
                     component="img"
                     image={service.image}
-                    alt={service.title}
+                    alt=""
                     loading="lazy"
                   />
                   <CardOverlay>
-                    <Typography variant="h5" sx={{ fontWeight: "bold", textAlign: "center" }}>
+                    <Typography component="h3" variant="h5" sx={{ fontWeight: "bold", textAlign: "center" }}>
                       {service.title}
                     </Typography>
                     <Typography variant="body2">
@@ -178,11 +178,12 @@ const Services = () => {
               <CardMediaStyled
                 component="img"
                 image={service.image}
-                alt={service.title}
+                alt=""
                 loading="lazy"
               />
               <CardOverlay>
                 <Typography
+                  component="h3"
                   variant="h5"
                   sx={{ fontWeight: "bold", textAlign: "center" }}
                 >

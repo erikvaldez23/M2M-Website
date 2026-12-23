@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import Marquee from "../lib/Marquee";
-import { Typography, Box, Container } from "@mui/material";
+import { Typography, Box, Container, IconButton } from "@mui/material";
 import { FaStar } from "react-icons/fa";
 import { motion } from "framer-motion";
 import Slider from "../lib/Slider";
 import PauseIcon from "@mui/icons-material/Pause";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 
 const testimonialsData = [
   {
@@ -170,7 +171,18 @@ const Testimonials = () => {
   const [velocity, setVelocity] = useState(15);
   const [isPaused, setIsPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const sliderRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Start paused for visitors who asked their OS to reduce motion.
+  useEffect(() => {
+    if (reducedMotion) {
+      sliderRef.current?.slickPause();
+      setIsPaused(true);
+      setUserPaused(true);
+    }
+  }, [reducedMotion]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -185,12 +197,13 @@ const Testimonials = () => {
   }, []);
 
   const togglePause = () => {
-    if (isPaused) {
+    if (userPaused) {
       sliderRef.current?.slickPlay();
     } else {
       sliderRef.current?.slickPause();
     }
-    setIsPaused((prev) => !prev);
+    setIsPaused(!userPaused);
+    setUserPaused(!userPaused);
   };
 
   const sliderSettings = {
@@ -202,6 +215,7 @@ const Testimonials = () => {
     autoplay: true,
     autoplaySpeed: 3500,
     pauseOnHover: false,
+    pauseOnFocus: true,
     appendDots: (dots) => (
       <Box
         component="ul"
@@ -215,17 +229,10 @@ const Testimonials = () => {
         {dots}
       </Box>
     ),
-    customPaging: () => (
-      <div
-        style={{
-          width: "12px",
-          height: "12px",
-          borderRadius: "50%",
-          backgroundColor: "#fff",
-          opacity: 0.5,
-          transition: "all 0.3s ease",
-        }}
-      />
+    customPaging: (i) => (
+      <button type="button" aria-label={`Show review ${i + 1} of ${testimonialsData.length}`}>
+        {i + 1}
+      </button>
     ),
   };
 
@@ -256,6 +263,7 @@ const Testimonials = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
               <Typography
+                component="h2"
                 variant={isMobile ? "h3" : "h2"}
                 fontWeight="bold"
                 sx={{ letterSpacing: 1.5 }}
@@ -276,11 +284,33 @@ const Testimonials = () => {
               paddingBottom: 5,
             }}
           >
-            {isMobile ? (
-              <Box
+            <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1, px: 1 }}>
+              <IconButton
                 onClick={togglePause}
-                sx={{ cursor: "pointer", touchAction: "manipulation" }}
+                aria-label={userPaused ? "Play reviews" : "Pause reviews"}
+                sx={{
+                  backgroundColor: "#fff",
+                  color: "#111",
+                  "&:hover": { backgroundColor: "#ddd" },
+                }}
               >
+                {userPaused ? <PlayArrowIcon /> : <PauseIcon />}
+              </IconButton>
+            </Box>
+
+            {/* Screen readers get each review once, instead of the repeating scroll. */}
+            {!isMobile && (
+              <ul className="sr-only">
+                {testimonialsData.map((t) => (
+                  <li key={t.name}>
+                    {t.name}, {t.role}.{t.rating ? ` Rated ${t.rating} out of 5.` : ""} &ldquo;{t.review}&rdquo;
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {isMobile ? (
+              <Box>
                 <Box sx={{ paddingBottom: "30px" }}> {/* ✅ space below cards */}
                   <Slider ref={sliderRef} {...sliderSettings}>
                     {testimonialsData.map((testimonial, index) => (
@@ -302,6 +332,7 @@ const Testimonials = () => {
                         }}
                       >
                         <Typography
+                          component="h3"
                           variant="h6"
                           sx={{ fontWeight: "bold", mt: 2, fontSize: 22 }}
                         >
@@ -314,7 +345,11 @@ const Testimonials = () => {
                           {testimonial.role}
                         </Typography>
 
+                        {testimonial.rating && (
+                          <span className="sr-only">Rated {testimonial.rating} out of 5</span>
+                        )}
                         <Box
+                          aria-hidden="true"
                           sx={{
                             display: "flex",
                             justifyContent: "center",
@@ -338,37 +373,14 @@ const Testimonials = () => {
                           </Typography>
                         </Box>
 
-                        {/* Play/Pause icon */}
-                        <motion.div
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          transition={{ duration: 0.3 }}
-                          style={{
-                            position: "absolute",
-                            bottom: 12,
-                            right: 12,
-                            backgroundColor: "#fff",
-                            borderRadius: "50%",
-                            padding: 6,
-                            boxShadow: "0px 2px 6px rgba(0,0,0,0.4)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          {isPaused ? (
-                            <PlayArrowIcon fontSize="small" sx={{ color: "#111" }} />
-                          ) : (
-                            <PauseIcon fontSize="small" sx={{ color: "#111" }} />
-                          )}
-                        </motion.div>
                       </Box>
                     ))}
                   </Slider>
                 </Box>
               </Box>
             ) : (
-              <Marquee velocity={isPaused ? 0 : velocity} direction="rtl">
+              <Box aria-hidden="true">
+              <Marquee velocity={isPaused || userPaused ? 0 : velocity} direction="rtl">
                 {repeatTestimonials.map((testimonial, index) => (
                   <Box
                     key={`${testimonial.name}-${index}`}
@@ -391,9 +403,10 @@ const Testimonials = () => {
                       },
                     }}
                     onMouseEnter={() => setIsPaused(true)}
-                    onMouseLeave={() => setIsPaused(false)}
+                    onMouseLeave={() => setIsPaused(userPaused)}
                   >
                     <Typography
+                      component="p"
                       variant="h6"
                       sx={{ fontWeight: "bold", mt: 5, fontSize: 25 }}
                     >
@@ -407,6 +420,7 @@ const Testimonials = () => {
                     </Typography>
 
                     <Box
+                      aria-hidden="true"
                       sx={{
                         display: "flex",
                         justifyContent: "center",
@@ -439,6 +453,7 @@ const Testimonials = () => {
                   </Box>
                 ))}
               </Marquee>
+              </Box>
             )}
           </Box>
         </Box>

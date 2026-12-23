@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Container,
   Grid,
@@ -22,7 +22,10 @@ import {
   FaCheckCircle,
   FaChevronLeft,
   FaChevronRight,
+  FaPause,
+  FaPlay,
 } from "react-icons/fa";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
 import Slider from "../lib/Slider";
 
 const servicesSchema = {
@@ -86,25 +89,100 @@ const breadcrumbSchema = {
 };
 
 /* ---------- Arrows ---------- */
+// react-slick passes onClick plus className/style; we only need onClick.
+const arrowSx = {
+  position: "absolute", top: "50%", transform: "translateY(-50%)",
+  zIndex: 2, color: "#fff", p: 1.2, "&:hover": { color: "#C8102E" },
+};
+
 const CustomPrevArrow = ({ onClick }) => (
-  <Box onClick={onClick} sx={{
-    position: "absolute", top: "50%", left: -30, transform: "translateY(-50%)",
-    zIndex: 2, cursor: "pointer",
-    color: "#fff", borderRadius: "50%", p: 1.2, "&:hover": { color: "#C8102E" }
-  }}>
+  <IconButton onClick={onClick} aria-label="Previous photo" sx={{ ...arrowSx, left: -30 }}>
     <FaChevronLeft />
-  </Box>
+  </IconButton>
 );
 
 const CustomNextArrow = ({ onClick }) => (
-  <Box onClick={onClick} sx={{
-    position: "absolute", top: "50%", right: -30, transform: "translateY(-50%)",
-    zIndex: 2, cursor: "pointer",
-    color: "#fff", borderRadius: "50%", p: 1.2, "&:hover": { color: "#C8102E" }
-  }}>
+  <IconButton onClick={onClick} aria-label="Next photo" sx={{ ...arrowSx, right: -30 }}>
     <FaChevronRight />
-  </Box>
+  </IconButton>
 );
+
+/* ---------- Photo carousel with a pause control ---------- */
+function ServiceImageCarousel({ images, title }) {
+  const sliderRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      sliderRef.current?.slickPause();
+      setPaused(true);
+    }
+  }, [reducedMotion]);
+
+  const togglePause = () => {
+    if (paused) sliderRef.current?.slickPlay();
+    else sliderRef.current?.slickPause();
+    setPaused(!paused);
+  };
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    pauseOnHover: true,
+    pauseOnFocus: true,
+    arrows: true,
+    prevArrow: <CustomPrevArrow />,
+    nextArrow: <CustomNextArrow />,
+    adaptiveHeight: false, // keep a uniform height for all slides
+    appendDots: (dots) => (
+      <Box component="ul" sx={{ mt: 2, display: "flex", justifyContent: "center" }}>
+        {dots}
+      </Box>
+    ),
+    customPaging: (i) => (
+      <button type="button" aria-label={`Show photo ${i + 1} of ${images.length}`}>
+        {i + 1}
+      </button>
+    ),
+  };
+
+  return (
+    <Box
+      component="section"
+      aria-roledescription="carousel"
+      aria-label={`${title} photos`}
+      sx={{
+        position: "relative",
+        "& .slick-dots li button:before": { color: "#fff", fontSize: "10px", opacity: 0.6 },
+        "& .slick-dots li.slick-active button:before": { color: "#C8102E", opacity: 1 },
+      }}
+    >
+      <Slider ref={sliderRef} {...settings}>
+        {images.map((img, i) => (
+          <UniformSlide key={i} src={img} alt={`${title.toLowerCase()} at Made 2 Move, photo ${i + 1}`} />
+        ))}
+      </Slider>
+      <IconButton
+        onClick={togglePause}
+        aria-label={paused ? "Play photo slideshow" : "Pause photo slideshow"}
+        size="small"
+        sx={{
+          position: "absolute", bottom: 4, right: 0, color: "#fff",
+          backgroundColor: "rgba(255,255,255,0.12)",
+          "&:hover": { backgroundColor: "rgba(255,255,255,0.25)" },
+        }}
+      >
+        {paused ? <FaPlay size={12} /> : <FaPause size={12} />}
+      </IconButton>
+    </Box>
+  );
+}
 
 /* ---------- Uniform slide frame (enforces size) ---------- */
 function UniformSlide({ src, alt }) {
@@ -226,37 +304,6 @@ const ServiceDetails = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const sliderSettings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 4000,
-    arrows: true,
-    prevArrow: <CustomPrevArrow />,
-    nextArrow: <CustomNextArrow />,
-    adaptiveHeight: false, // 👈 keep a uniform height for all slides
-    appendDots: (dots) => (
-      <Box component="ul" sx={{ mt: 2, display: "flex", justifyContent: "center" }}>
-        {dots}
-      </Box>
-    ),
-    customPaging: () => (
-      <Box
-        sx={{
-          width: 10,
-          height: 10,
-          borderRadius: "50%",
-          backgroundColor: "#fff",
-          opacity: 0.5,
-          "&.slick-active": { backgroundColor: "#C8102E", opacity: 1 },
-        }}
-      />
-    ),
-  };
-
   return (
     <>
       <Helmet>
@@ -307,13 +354,7 @@ const ServiceDetails = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   >
-                    <Box sx={{ position: "relative" }}>
-                      <Slider {...sliderSettings}>
-                        {service.images.map((img, i) => (
-                          <UniformSlide key={i} src={img} alt={`${service.title.toLowerCase()} at Made 2 Move, photo ${i + 1}`} />
-                        ))}
-                      </Slider>
-                    </Box>
+                    <ServiceImageCarousel images={service.images} title={service.title} />
                   </motion.div>
                 </Grid>
 
@@ -340,6 +381,7 @@ const ServiceDetails = () => {
 
                     {service.intro && (
                       <Typography
+                        component="p"
                         variant="h6"
                         sx={{
                           color: "#ccc",
@@ -377,13 +419,13 @@ const ServiceDetails = () => {
                     </ul>
 
                     {service.outro && (
-                      <Typography variant="h6" sx={{ color: "#ccc", mt: 2, fontWeight: 500, fontStyle: "italic", fontSize: "1.1rem", lineHeight: 1.7 }}>
+                      <Typography component="p" variant="h6" sx={{ color: "#ccc", mt: 2, fontWeight: 500, fontStyle: "italic", fontSize: "1.1rem", lineHeight: 1.7 }}>
                         {service.outro}
                       </Typography>
                     )}
 
                     {service.outro2 && (
-                      <Typography variant="h6" sx={{ color: "#ccc", mt: 2, fontWeight: 500, fontStyle: "italic", fontSize: "1.1rem", lineHeight: 1.7 }}>
+                      <Typography component="p" variant="h6" sx={{ color: "#ccc", mt: 2, fontWeight: 500, fontStyle: "italic", fontSize: "1.1rem", lineHeight: 1.7 }}>
                         {service.outro2}
                       </Typography>
                     )}
@@ -418,6 +460,7 @@ const ServiceDetails = () => {
         {/* Modal */}
         <Dialog
           open={openModal}
+          aria-label="Book an appointment"
           onClose={handleCloseModal}
           maxWidth="lg"
           fullWidth
@@ -427,6 +470,7 @@ const ServiceDetails = () => {
           <DialogContent sx={{ position: "relative", padding: 0 }}>
             <IconButton
               onClick={handleCloseModal}
+              aria-label="Close booking form"
               sx={{
                 position: "absolute",
                 top: 10,
@@ -442,7 +486,7 @@ const ServiceDetails = () => {
               width="100%"
               height="100%"
               style={{ border: "none", minHeight: 600, height: "calc(100vh - 100px)" }}
-              title="Appointment Booking"
+              title="Book an appointment form"
             />
           </DialogContent>
         </Dialog>

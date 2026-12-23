@@ -105,6 +105,7 @@ export default function FAQ() {
           Frequently Asked Questions
         </Typography>
         <Typography
+          component="p"
           variant="subtitle1"
           sx={{ color: "#ccc", mt: 1, maxWidth: 600, mx: "auto", px: 2 }}
         >
@@ -123,6 +124,7 @@ export default function FAQ() {
             {questions.map(({ id: questionId, question, answer }) => (
               <Accordion
                 key={questionId}
+                slotProps={{ heading: { component: "h2" } }}
                 expanded={expanded === questionId}
                 onChange={() =>
                   setExpanded(expanded === questionId ? false : questionId)
@@ -144,7 +146,7 @@ export default function FAQ() {
                   id={`${questionId}-header`}
                 >
                   <Typography
-                    component="h2"
+                    component="span"
                     variant="h6"
                     sx={{ fontWeight: "bold", color: "#fff" }}
                   >

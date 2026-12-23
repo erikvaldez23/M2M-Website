@@ -31,6 +31,8 @@ const Contact = () => {
 
   const [errors, setErrors] = useState({});
   const [cooldown, setCooldown] = useState(false);
+  // Announced to screen readers via the role="status" region below the form.
+  const [status, setStatus] = useState({ type: "", text: "" });
 
   const handleChange = (e) => {
     setFormData({
@@ -45,6 +47,10 @@ const Contact = () => {
       newErrors.firstName = "First name is required";
     if (!formData.lastName.trim()) newErrors.lastName = "Last name is required";
     if (!formData.phone.trim()) newErrors.phone = "Phone number is required";
+    if (!formData.email.trim()) newErrors.email = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()))
+      newErrors.email = "Enter a valid email address, like name@example.com";
+    if (!formData.city.trim()) newErrors.city = "City is required";
     if (!formData.message.trim()) newErrors.message = "Message is required";
     return newErrors;
   };
@@ -55,7 +61,13 @@ const Contact = () => {
 
     const newErrors = validateForm();
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    const firstInvalid = Object.keys(newErrors)[0];
+    if (firstInvalid) {
+      setStatus({ type: "error", text: "Please fix the highlighted fields and try again." });
+      document.querySelector(`form [name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+    setStatus({ type: "", text: "" });
 
     setCooldown(true);
     setTimeout(() => setCooldown(false), 15000); // 15s cooldown
@@ -88,7 +100,7 @@ const Contact = () => {
         "IJjDD9FPCyRdlPMm0"
       )
       .then((response) => {
-        alert("Message sent successfully!");
+        setStatus({ type: "success", text: "Thanks! Your message was sent. We'll be in touch soon." });
         console.log("Email sent:", response.status, response.text);
         setFormData({
           firstName: "",
@@ -101,7 +113,10 @@ const Contact = () => {
         });
       })
       .catch((error) => {
-        alert("Failed to send message.");
+        setStatus({
+          type: "error",
+          text: "Sorry, your message could not be sent. Please try again or email info@m2mdfw.com.",
+        });
         console.error("Email error:", error);
       });
   };
@@ -138,6 +153,7 @@ const Contact = () => {
         id="contact"
       >
         <Typography
+          component="h2"
           variant={isMobile ? "h3" : "h2"}
           sx={{ mb: 2, fontWeight: "bold", color: "#fff", textAlign: "center" }}
         >
@@ -162,7 +178,7 @@ const Contact = () => {
                     style={{ marginRight: 10, color: "#000" }}
                   />
                   <Box>
-                    <Typography variant="h6">Email Us</Typography>
+                    <Typography component="h3" variant="h6">Email Us</Typography>
                     <Typography variant="body2">info@m2mdfw.com</Typography>
                   </Box>
                 </Box>
@@ -172,7 +188,7 @@ const Contact = () => {
                     <FaCar size={24} style={{ color: "#000" }} />
                   </Box>
                   <Box sx={{ width: "100%" }}>
-                    <Typography variant="h6">Location</Typography>
+                    <Typography component="h3" variant="h6">Location</Typography>
                     <Typography variant="body2">
                       M2M is a Sports Medicine and Physical Therapy company that
                       offers services in the Dallas-Fort Worth Metroplex. We
@@ -187,7 +203,7 @@ const Contact = () => {
 
                 <Box sx={{ marginTop: 2 }}>
                   <iframe
-                    title="Google Map"
+                    title="Map showing the Made 2 Move location in Dallas"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1338.2899300661918!2d-96.79229958215073!3d32.82257382388968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e9efde6e3e3e5%3A0xf5e92ba54793f9ed!2sPark%20Cities%20Personal%20Training!5e0!3m2!1sen!2sus!4v1740681091437!5m2!1sen!2sus"
                     width="100%"
                     height="250"
@@ -206,6 +222,8 @@ const Contact = () => {
             <Box
               component="form"
               onSubmit={handleSubmit}
+              noValidate
+              aria-label="Contact form"
               sx={{
                 display: "flex",
                 flexDirection: "column",
@@ -218,7 +236,9 @@ const Contact = () => {
               }}
             >
               <TextField
-                label="First Name *"
+                label="First Name"
+                required
+                autoComplete="given-name"
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
@@ -226,7 +246,9 @@ const Contact = () => {
                 helperText={errors.firstName}
               />
               <TextField
-                label="Last Name *"
+                label="Last Name"
+                required
+                autoComplete="family-name"
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
@@ -234,7 +256,10 @@ const Contact = () => {
                 helperText={errors.lastName}
               />
               <TextField
-                label="Phone Number *"
+                label="Phone Number"
+                required
+                autoComplete="tel"
+                type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
@@ -243,17 +268,26 @@ const Contact = () => {
                 fullWidth
               />
               <TextField
-                label="Email *"
+                label="Email"
+                required
+                autoComplete="email"
+                type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
+                error={!!errors.email}
+                helperText={errors.email}
                 fullWidth
               />
               <TextField
-                label="City *"
+                label="City"
+                required
+                autoComplete="address-level2"
                 name="city"
                 value={formData.city}
                 onChange={handleChange}
+                error={!!errors.city}
+                helperText={errors.city}
                 fullWidth
               />
               <TextField
@@ -264,7 +298,8 @@ const Contact = () => {
                 fullWidth
               />
               <TextField
-                label="Message *"
+                label="Message"
+                required
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
@@ -280,12 +315,23 @@ const Contact = () => {
                 sx={{
                   backgroundColor: "#000",
                   color: "white",
-                  "&:hover": { backgroundColor: "#C8102E", color: "#000" },
+                  "&:hover": { backgroundColor: "#C8102E", color: "#fff" },
                 }}
                 disabled={cooldown}
               >
                 {cooldown ? "Please wait..." : "Send Message"}
               </Button>
+              <Typography
+                role="status"
+                aria-live="polite"
+                sx={{
+                  minHeight: "1.5em",
+                  fontWeight: 600,
+                  color: status.type === "error" ? "#B00020" : "#1B5E20",
+                }}
+              >
+                {status.text}
+              </Typography>
             </Box>
           </Grid>
         </Grid>

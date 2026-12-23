@@ -1,6 +1,12 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
+import { IconContext } from "react-icons";
+
+// Every react-icons icon on the site is decorative: icon-only buttons and links
+// carry their own aria-label, and star ratings have screen-reader text.
+const iconContext = { attr: { "aria-hidden": "true", focusable: "false" } };
 import './App.css';
 import Topbar from './components/Topbar';
 import Hero from './components/Hero';
@@ -75,7 +81,7 @@ const homepageSchema = {
 const Page = ({ path, schema, children }) => (
   <>
     <SEO route={getRoute(path)} schemaMarkup={schema} />
-    <main>{children}</main>
+    <main id="main-content" tabIndex={-1}>{children}</main>
   </>
 );
 
@@ -84,7 +90,10 @@ const Page = ({ path, schema, children }) => (
 function App() {
   return (
     <ThemeProvider theme={theme}>
+      <MotionConfig reducedMotion="user">
+      <IconContext.Provider value={iconContext}>
       <CssBaseline />
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <ScrollToTop />
       <ScrollLockGuard />
       <ScrollHandler />
@@ -114,12 +123,16 @@ function App() {
           element={
             <>
               <SEO route={NOT_FOUND} />
-              <ErrorPage />
+              <main id="main-content" tabIndex={-1}>
+                <ErrorPage />
+              </main>
             </>
           }
         />
       </Routes>
       <Footer />
+      </IconContext.Provider>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

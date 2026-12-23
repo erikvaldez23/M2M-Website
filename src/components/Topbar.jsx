@@ -243,6 +243,7 @@ const Topbar = ({ notFound }) => {
                 edge="start"
                 color="inherit"
                 aria-label="Open menu"
+                aria-expanded={drawerOpen}
                 onClick={() => setDrawerOpen(true)}
                 sx={{ fontSize: 30, display: "none", [MOBILE_NAV_QUERY]: { display: "inline-flex" } }}
               >
@@ -288,6 +289,7 @@ const Topbar = ({ notFound }) => {
         >
           <IconButton
             onClick={() => setDrawerOpen(false)}
+            aria-label="Close menu"
             sx={{
               color: "white",
               fontSize: "30px",
@@ -300,6 +302,8 @@ const Topbar = ({ notFound }) => {
 
         {/* 🔹 Navigation Links (Now fully expanding) */}
         <List
+          component="nav"
+          aria-label="Mobile navigation"
           sx={{
             textAlign: "center",
             flexGrow: 1, // ✅ Forces links to take up space and push buttons down
@@ -409,9 +413,17 @@ const Topbar = ({ notFound }) => {
               mb: "calc(env(safe-area-inset-bottom, 10px) + 5px)", // ✅ Accounts for iPhone bottom navbar
             }}
           >
-            {[FaFacebook, FaInstagram].map((Icon, index) => (
+            {[
+              { Icon: FaFacebook, label: "Made 2 Move on Facebook", href: "https://www.facebook.com/people/Made-2-Move/61573160043411/" },
+              { Icon: FaInstagram, label: "Made 2 Move on Instagram", href: "https://www.instagram.com/m2mdfw/" },
+            ].map(({ Icon, label, href }) => (
               <IconButton
-                key={index}
+                key={href}
+                component="a"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${label} (opens in a new tab)`}
                 sx={{
                   color: "white",
                   fontSize: "36px",
@@ -433,11 +445,13 @@ const Topbar = ({ notFound }) => {
         onClose={handleCloseQuote}
         maxWidth="md"
         fullWidth
+        aria-label="Book an appointment"
       >
         <DialogContent sx={{ position: "relative", padding: 0 }}>
           {/* Close Button */}
           <IconButton
             onClick={handleCloseQuote}
+            aria-label="Close booking form"
             sx={{
               position: "absolute",
               top: 10,
@@ -455,7 +469,7 @@ const Topbar = ({ notFound }) => {
             width="100%"
             height="800px"
             style={{ border: "none" }}
-            title="Fast Quote"
+            title="Book an appointment form"
           ></iframe>
         </DialogContent>
       </Dialog>
